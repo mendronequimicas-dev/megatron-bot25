@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megatron — Cadastro de ADM</title>
+  <link rel="stylesheet" href="/style.css?v=__VERSAO__">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <section class="login">
+    <form id="cad-form" class="login-card">
+      <div class="login-brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11.5" rx="3.5"/><path d="M12 4.5V8M9.5 13.5h.01M14.5 13.5h.01M2.5 13v2.5M21.5 13v2.5"/></svg></div><div><h1>Megatron</h1><p class="muted">Cadastro de administrador do painel</p></div></div>
+      <p id="cad-info" class="muted small">Verificando o convite…</p>
+      <div id="cad-campos" class="hidden">
+        <label>Seu nome<input id="cad-nome" maxlength="40" autocomplete="name" required></label>
+        <label>Usuário (para entrar no painel)<input id="cad-usuario" maxlength="30" autocomplete="username" autocapitalize="none" placeholder="ex.: maria" required></label>
+        <label>Senha (mínimo 8 caracteres)<input type="password" id="cad-senha" minlength="8" autocomplete="new-password" required></label>
+        <label>Repita a senha<input type="password" id="cad-senha2" minlength="8" autocomplete="new-password" required></label>
+        <button type="submit" class="primary grande">Criar meu acesso</button>
+      </div>
+      <p id="cad-erro" class="erro"></p>
+      <p class="muted small"><a href="/">Já tenho acesso — entrar</a></p>
+    </form>
+  </section>
+  <script src="/cadastro.js?v=__VERSAO__"></script>
+</body>
+</html>

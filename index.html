@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megatron — Painel</title>
+  <link rel="stylesheet" href="/style.css?v=__VERSAO__">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="carregando" class="carregando">
+    <p>Carregando o painel…</p>
+    <p class="muted small">Se esta mensagem não sumir, atualize a página sem cache: <strong>Ctrl + Shift + R</strong> (no celular, limpe o cache do navegador).</p>
+    <p id="carregando-erro" class="erro"></p>
+  </div>
+  <section id="login" class="login hidden">
+    <form id="login-form" class="login-card">
+      <div class="login-brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11.5" rx="3.5"/><path d="M12 4.5V8M9.5 13.5h.01M14.5 13.5h.01M2.5 13v2.5M21.5 13v2.5"/></svg></div><div><h1>Megatron</h1><p class="muted">Painel do bot de grupos do WhatsApp</p></div></div>
+      <label>Usuário <span class="muted small">(só ADMs convidados — o dono deixa vazio)</span>
+        <input id="login-usuario" autocomplete="username" autocapitalize="none" placeholder="Dono: deixe vazio">
+      </label>
+      <label>Senha
+        <input type="password" id="login-senha" autocomplete="current-password" required autofocus>
+      </label>
+      <button type="submit" class="primary grande">Entrar</button>
+      <p id="login-erro" class="erro"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11.5" rx="3.5"/><path d="M12 4.5V8M9.5 13.5h.01M14.5 13.5h.01M2.5 13v2.5M21.5 13v2.5"/></svg></div><div><strong>Megatron</strong><span id="versao" class="muted small"></span></div></div>
+        <button id="menu-fechar" class="icon-btn so-celular" aria-label="Fechar menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="contas" class="contas hidden">
+        <label for="conta-seletor">Número do WhatsApp</label>
+        <div class="contas-linha">
+          <select id="conta-seletor" aria-label="Número do WhatsApp"></select>
+          <button id="contas-gerenciar" class="icon-btn" title="Gerenciar números" aria-label="Gerenciar números"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg></button>
+        </div>
+      </div>
+      <nav class="nav" id="tabs" aria-label="Seções do painel">
+        <p class="nav-grupo">Visão geral</p>
+        <button data-tab="inicio" class="active"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+        <button data-tab="grupos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Grupos</span></button>
+        <button data-tab="acoes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Ações no grupo</span></button>
+        <button data-tab="campanhas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg><span>Campanhas</span></button>
+        <p class="nav-grupo">Engajamento</p>
+        <button data-tab="ia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3.5M9 12h.01M15 12h.01M9.5 15.5h5M2 12v3M22 12v3"/></svg><span>IA e atendimento</span></button>
+        <button data-tab="interacao"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>Interação</span></button>
+        <button data-tab="figurinhas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg><span>Figurinhas</span></button>
+        <button data-tab="comandos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m6.5 9 3 3-3 3M12 15h5"/></svg><span>Comandos</span></button>
+        <button data-tab="textos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span>Textos do bot</span></button>
+        <p class="nav-grupo">Segurança</p>
+        <button data-tab="listanegra"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span>Lista negra</span></button>
+        <button data-tab="atividade"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Atividade</span></button>
+        <button data-tab="registros"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 13h8M8 17h6"/></svg><span>Registros</span></button>
+        <button data-tab="backup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg><span>Backup</span></button>
+      </nav>
+      <div class="side-foot">
+        <span id="eu" class="eu hidden"></span>
+        <button id="adms-gerenciar" class="nav-acao hidden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><span>ADMs do painel</span></button>
+        <button id="minha-senha" class="nav-acao hidden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg><span>Minha senha</span></button>
+        <button id="sair" class="nav-acao"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 17l5-5-5-5M15 12H4"/></svg><span>Sair</span></button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+
+    <div class="principal">
+      <header class="topbar">
+        <button id="menu-abrir" class="icon-btn so-celular" aria-label="Abrir menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="page-title"><h1 id="aba-titulo">Início</h1><p id="aba-desc" class="muted small"></p></div>
+        <div class="conn" title="Conexão com o WhatsApp"><span id="conn-dot" class="dot"></span><span id="conn-text">—</span></div>
+      </header>
+
+    <main>
+      <section id="tab-inicio" class="tab">
+        <div class="grid stats" id="stats"></div>
+        <div class="grid two">
+          <div class="card">
+            <h2>Conexão com o WhatsApp</h2>
+            <p id="conn-detalhe" class="muted"></p>
+            <div id="vinculo" class="vinculo hidden">
+              <div id="qr-box" class="qr-box hidden">
+                <img id="qr" alt="QR code para vincular">
+                <p class="muted small">WhatsApp do número do bot → Dispositivos conectados → Conectar dispositivo → escaneie.</p>
+              </div>
+              <div id="code-box" class="code-box hidden">
+                <p class="muted small">Código de vínculo:</p>
+                <div id="pair-code" class="pair-code"></div>
+                <p class="muted small">WhatsApp do bot → Dispositivos conectados → Conectar dispositivo → <em>Conectar com número de telefone</em> → digite o código.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <form id="pair-form" class="inline">
+                <input id="pair-number" inputmode="numeric" placeholder="5517999999999" pattern="\d{10,15}">
+                <button type="submit">Vincular por número</button>
+              </form>
+              <button id="novo-qr">Novo vínculo por QR</button>
+              <button id="reconectar" class="ghost">Reconectar sessão salva</button>
+            </div>
+            <p class="muted small">"Novo vínculo" desconecta a sessão atual e guarda um backup dela. Grupos e lista negra são preservados.</p>
+          </div>
+          <div class="card">
+            <h2>Atividade recente</h2>
+            <ul id="eventos-resumo" class="events"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-grupos" class="tab hidden">
+        <div class="toolbar">
+          <input id="filtro-grupos" type="search" placeholder="Filtrar grupos…">
+          <label class="check"><input type="checkbox" id="so-ativos"> Só ativos</label>
+          <button id="atualizar-grupos">Atualizar do WhatsApp</button>
+          <button id="exportar-todos" class="ghost">📤 Extrair números de todos os grupos</button>
+          <button id="troca-adm-abrir" class="ghost">👑 Trocar ADMs em massa</button>
+        </div>
+        <p class="muted small">Use os números extraídos apenas para administrar seus grupos. Pela LGPD, não envie mensagens a quem não autorizou.</p>
+        <div id="lista-grupos" class="group-list"></div>
+      </section>
+
+      <section id="tab-acoes" class="tab hidden">
+        <div class="card">
+          <div class="row">
+            <label class="ac-grupo-label">Grupo<select id="ac-grupo"></select></label>
+            <button id="ac-atualizar" class="ghost">Atualizar grupos</button>
+          </div>
+          <p class="muted small">Escolha o grupo e toque na ação: o bot faz no grupo o mesmo que o comando digitado por um ADM — sem precisar digitar nada. Embaixo de cada ação aparece o comando equivalente.</p>
+        </div>
+        <div id="ac-lista"></div>
+      </section>
+
+      <section id="tab-comandos" class="tab hidden">
+        <div class="card">
+          <div class="toolbar">
+            <h2>📋 Comandos do bot</h2>
+            <input id="cmd-filtro" type="search" placeholder="Buscar comando…">
+            <select id="cmd-quem">
+              <option value="">Todos os comandos</option>
+              <option value="todos">👥 Para todos os membros</option>
+              <option value="admin">🔐 Somente administradores</option>
+            </select>
+          </div>
+          <p class="muted small">No grupo, qualquer pessoa pode enviar <code>/comandos</code> (ou <code>/ajuda</code>) para ver esta lista. Use <code>/comandos membros</code> ou <code>/comandos adm</code> para mostrar só uma parte. Membros que usam comandos de administrador recebem advertência.</p>
+          <div id="cmd-lista"></div>
+        </div>
+        <div class="card">
+          <h2>Enviar a lista num grupo</h2>
+          <div class="row">
+            <select id="cmd-grupo"></select>
+            <select id="cmd-parte">
+              <option value="todos">Membros + administradores</option>
+              <option value="membros">Só comandos dos membros</option>
+              <option value="admin">Só comandos de administradores</option>
+            </select>
+            <button id="cmd-enviar" class="primary">Enviar no grupo</button>
+            <button id="cmd-copiar" class="ghost">Copiar texto</button>
+          </div>
+          <p class="muted small">O título e o rodapé da lista podem ser editados em <strong>Textos do bot</strong>.</p>
+        </div>
+      </section>
+
+      <section id="tab-campanhas" class="tab hidden">
+        <div class="toolbar">
+          <h2>Campanhas de envio</h2>
+          <button id="nova-campanha" class="primary">+ Nova campanha</button>
+        </div>
+        <p class="muted small">Envie imagens com copy e botões de link para os grupos: agora, numa data marcada ou em horários fixos. O ritmo dos envios segue a proteção anti-ban abaixo.</p>
+        <div id="envio-andamento" class="card progresso hidden">
+          <div class="toolbar"><strong id="prog-titulo"></strong><button id="prog-parar" class="danger">■ Parar envio</button></div>
+          <div class="barra"><div id="prog-barra"></div></div>
+          <p id="prog-detalhe" class="muted small"></p>
+        </div>
+        <div class="card">
+          <div class="toolbar"><h2>🗓️ Agenda dos envios</h2><span id="ag-resumo" class="badge"></span><button id="ag-organizar" class="ghost">🔀 Organizar horários automaticamente</button></div>
+          <p class="muted small">Cada marca é um envio de campanha. Envios para os mesmos grupos a menos de <strong id="ag-espaco">60</strong> min um do outro ficam em vermelho. Na hora do envio, o bot também segura uma campanha até passar esse intervalo nos mesmos grupos.</p>
+          <div id="ag-dias" class="chips"></div>
+          <div id="ag-linha" class="timeline"></div>
+          <div class="timeline-horas"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+          <ul id="ag-lista" class="events"></ul>
+          <div id="ag-conflitos"></div>
+        </div>
+        <div id="lista-campanhas" class="campaign-list"></div>
+        <div class="card">
+          <div class="toolbar"><h2>🛡️ Proteção anti-ban</h2><span id="ab-hoje" class="badge"></span></div>
+          <p class="muted small">Ritmo dos envios para reduzir o risco de bloqueio do número. Vale para todas as campanhas; cada campanha pode escolher outro perfil de velocidade.</p>
+          <div class="ab-grid">
+            <label>Perfil de velocidade
+              <select id="ab-preset">
+                <option value="conservador">🐢 Conservador — 25–60 s entre grupos, pausa de 5 min a cada 5</option>
+                <option value="equilibrado">⚖️ Equilibrado — 10–25 s entre grupos, pausa de 3 min a cada 10</option>
+                <option value="rapido">⚡ Rápido — 5–10 s entre grupos, pausa de 2 min a cada 20 (mais risco)</option>
+                <option value="personalizado">🔧 Personalizado</option>
+              </select>
+            </label>
+            <div id="ab-custom" class="ab-grid inner">
+              <label>Intervalo mínimo entre grupos (s)<input type="number" id="ab-delayMin" min="2" max="600"></label>
+              <label>Intervalo máximo entre grupos (s)<input type="number" id="ab-delayMax" min="2" max="900"></label>
+              <label>Pausa longa a cada (grupos, 0 = nunca)<input type="number" id="ab-batchSize" min="0" max="100"></label>
+              <label>Duração da pausa longa (min)<input type="number" id="ab-batchPause" min="0" max="120"></label>
+              <label class="check"><input type="checkbox" id="ab-typing"> Mostrar "digitando…" antes de cada envio</label>
+            </div>
+            <label>Limite de mensagens por dia (0 = sem limite)<input type="number" id="ab-dailyLimit" min="0" max="5000"></label>
+            <label>Intervalo entre uma campanha e outra (min)<input type="number" id="ab-campaignGap" min="0" max="30"></label>
+            <label>Espaço mínimo entre campanhas no mesmo grupo (min, 0 = desligado)<input type="number" id="ab-spacing" min="0" max="240"></label>
+            <div>
+              <label>Faixa de horários para as sugestões</label>
+              <div class="row"><input type="time" id="ab-windowStart"><span class="muted">até</span><input type="time" id="ab-windowEnd"></div>
+            </div>
+            <label>Atraso aleatório no horário agendado (até N min)<input type="number" id="ab-jitter" min="0" max="30"></label>
+            <div>
+              <label class="check"><input type="checkbox" id="ab-quietEnabled"> Horário de silêncio (sem envios automáticos)</label>
+              <div class="row"><input type="time" id="ab-quietStart"><span class="muted">até</span><input type="time" id="ab-quietEnd"></div>
+            </div>
+            <label class="check"><input type="checkbox" id="ab-shuffle"> Embaralhar a ordem dos grupos a cada envio</label>
+            <label class="check"><input type="checkbox" id="ab-stopOnRateLimit"> Parar a campanha se o WhatsApp limitar o número</label>
+          </div>
+          <p id="ab-estimativa" class="muted small"></p>
+          <button id="ab-salvar" class="primary">Salvar proteção</button>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <div class="toolbar"><h2>Copies salvas</h2><button id="nova-copy" class="ghost">+ Nova copy</button></div>
+            <div id="lista-copies"></div>
+          </div>
+          <div class="card">
+            <h2>Histórico de envios</h2>
+            <ul id="historico" class="events"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-interacao" class="tab hidden">
+        <div class="card">
+          <h2>💬 Pacote de interação</h2>
+          <p class="muted small">Ligue ou desligue cada função por grupo em <strong>Grupos → (grupo) → Interação</strong>. Lá também ficam a imagem de boas-vindas, o ranking da semana e a criação de enquetes.</p>
+          <ul class="ajuda">
+            <li><strong>/anunciar</strong> produto | preço | cidade | contato | detalhes — membros publicam um anúncio padronizado (com foto, se o comando estiver na legenda).</li>
+            <li><strong>/ranking</strong> — mostra quem mais participou na semana. Com o ranking semanal ligado, o bot publica o top 5 toda segunda às 9h.</li>
+            <li><strong>/enquete</strong> Pergunta | opção 1 | opção 2 — enquete nativa do WhatsApp (somente administradores).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="toolbar"><h2>Respostas automáticas</h2><button id="faq-nova" class="primary">+ Nova resposta</button></div>
+          <p class="muted small">Quando alguém escrever uma das palavras ou frases de gatilho, o bot responde. Para não poluir o grupo, a mesma resposta só se repete depois de 3 minutos, e cada pessoa recebe no máximo uma resposta por minuto.</p>
+          <div id="faq-form" class="faq-form hidden">
+            <label>Gatilhos (separados por vírgula)<input id="faq-gatilhos" placeholder="como anunciar, posso anunciar, divulgar"></label>
+            <label>Resposta<textarea id="faq-resposta" rows="5" maxlength="2000" placeholder="📢 Para anunciar use /anunciar produto | preço | cidade | contato"></textarea></label>
+            <label class="check"><input type="checkbox" id="faq-ativa" checked> Ativa</label>
+            <div class="actions"><button id="faq-salvar" class="primary">Salvar resposta</button><button id="faq-cancelar" class="ghost">Cancelar</button></div>
+          </div>
+          <div id="faq-lista"></div>
+          <h3>Testar</h3>
+          <div class="row"><input id="faq-teste" placeholder="Digite uma mensagem como se fosse um membro…"><button id="faq-testar" class="ghost">Testar</button></div>
+          <p id="faq-resultado" class="muted small"></p>
+        </div>
+      </section>
+
+      <section id="tab-ia" class="tab hidden">
+        <div class="grid stats" id="ia-stats"></div>
+        <p id="ia-erro" class="ia-alerta hidden"></p>
+        <div class="card">
+          <h2>🔑 Provedor de IA e chave</h2>
+          <label>Qual IA usar<select id="ia-provedor"></select></label>
+          <p id="ia-provedor-ajuda" class="muted small"></p>
+          <div class="row"><input id="ia-chave" autocomplete="off" placeholder="Cole a chave aqui"><button id="ia-chave-salvar" class="primary">Salvar chave</button><button id="ia-chave-remover" class="ghost hidden">Remover</button></div>
+          <p id="ia-chave-status" class="muted small"></p>
+          <div id="ia-gratis-box" class="hidden">
+            <div class="row">
+              <label>Modelo grátis<input id="ia-modelo-gratis" list="ia-modelos-lista" maxlength="120" autocomplete="off"></label>
+              <button id="ia-buscar-modelos" class="ghost">Buscar modelos disponíveis</button>
+            </div>
+            <datalist id="ia-modelos-lista"></datalist>
+            <p id="ia-modelos-info" class="muted small">Os modelos grátis mudam com frequência. Toque em "Buscar modelos disponíveis" para ver a lista atual e escolha um. Deixe vazio para usar o padrão.</p>
+          </div>
+          <label class="check"><input type="checkbox" id="ia-reserva"> Reserva automática: se esta IA falhar ou atingir o limite grátis, usar outra IA grátis que tenha chave cadastrada</label>
+          <p id="ia-reserva-info" class="muted small"></p>
+          <div class="actions"><button id="ia-salvar-provedor" class="primary">Usar este provedor</button></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>💬 Atendimento no privado</h2>
+            <label class="check"><input type="checkbox" id="ia-pv-ativo"> <strong>Responder mensagens no privado com IA</strong></label>
+            <p class="muted small">A IA responde quem chama o número no privado, com base nas instruções e na base de conhecimento. Se você (ou alguém da equipe) responder pelo celular ou pelo painel, a IA sai daquela conversa pelo tempo escolhido abaixo.</p>
+            <label>Mensagem de boas-vindas (primeira mensagem do contato; opcional)<textarea id="ia-pv-boasvindas" rows="2" maxlength="1000" placeholder="Olá! 👋 Sou o assistente virtual da Loja X. Como posso ajudar?"></textarea></label>
+            <div class="row">
+              <label>Esperar antes de responder (s)<input id="ia-pv-atraso" type="number" min="0" max="30"></label>
+              <label>Pausa quando a equipe responde (min)<input id="ia-pv-pausa" type="number" min="0" max="10080"></label>
+            </div>
+            <h3>Transferir para uma pessoa</h3>
+            <label>Palavras que chamam um atendente (separadas por vírgula)<input id="ia-pv-palavras" placeholder="atendente, humano, falar com uma pessoa"></label>
+            <label>Mensagem ao transferir<textarea id="ia-pv-msgatendente" rows="2" maxlength="1000"></textarea></label>
+            <label>Avisar a equipe neste WhatsApp (país + DDD + número; opcional)<input id="ia-pv-notificar" inputmode="numeric" placeholder="5517999999999"></label>
+            <label class="check"><input type="checkbox" id="ia-pv-contato"> Enviar ao cliente o contato da equipe (o número acima) ao transferir</label>
+            <label>Nome no cartão de contato<input id="ia-pv-nomeatendente" maxlength="60" placeholder="Atendimento Loja X"></label>
+            <label>Números que a IA nunca responde (um por linha)<textarea id="ia-pv-ignorar" rows="2" placeholder="5517999999999"></textarea></label>
+            <h3>Áudios de voz</h3>
+            <label class="check"><input type="checkbox" id="ia-au-entender"> Entender áudios de voz do cliente (transcrição pelo Google Gemini)</label>
+            <p class="muted small" id="ia-au-aviso"></p>
+            <div class="row">
+              <label>Responder em áudio<select id="ia-au-responder">
+                <option value="audio">Quando o cliente manda áudio</option>
+                <option value="sempre">Sempre</option>
+                <option value="nunca">Nunca (só texto)</option>
+              </select></label>
+              <label>Voz<select id="ia-au-voz"></select></label>
+            </div>
+            <h3>Ligação de voz ao vivo</h3>
+            <label class="check"><input type="checkbox" id="ia-lg-ativo"> Quando alguém ligar para este número, enviar um link para falar com a IA por voz, ao vivo</label>
+            <p class="muted small">O WhatsApp não deixa o bot atender a chamada. Então ele manda um link: o cliente abre no celular, toca em "Ligar" e conversa por voz com a IA (Google Gemini, grátis com a chave do Gemini). A conversa fica no histórico do contato. Segue o horário de atendimento acima.</p>
+            <label class="check"><input type="checkbox" id="ia-lg-rejeitar"> Recusar a chamada no WhatsApp ao enviar o link</label>
+            <div class="row">
+              <label>Voz da ligação<select id="ia-lg-voz"></select></label>
+              <label>Duração máxima (min)<input id="ia-lg-max" type="number" min="1" max="30"></label>
+            </div>
+            <label>Endereço público do painel (usado no link)<input id="ia-lg-url" placeholder="https://seuapp.squareweb.app"></label>
+            <label>Mensagem antes do link<textarea id="ia-lg-msg" rows="2" maxlength="600"></textarea></label>
+            <h3>Horário de atendimento</h3>
+            <label class="check"><input type="checkbox" id="ia-hr-ativo"> Usar horário de atendimento</label>
+            <label>No horário configurado<select id="ia-hr-modo">
+              <option value="ia">A IA responde só dentro do horário</option>
+              <option value="humano">A IA atende 24 h; o horário vale para a equipe humana</option>
+            </select></label>
+            <div class="row">
+              <label>Início<input id="ia-hr-inicio" type="time"></label>
+              <label>Fim<input id="ia-hr-fim" type="time"></label>
+            </div>
+            <div id="ia-hr-dias" class="dias"></div>
+            <label>Mensagem fora do horário (no modo 24 h, enviada quando o cliente é transferido fora do horário; no máximo a cada 6 h por contato)<textarea id="ia-hr-msg" rows="2" maxlength="1000"></textarea></label>
+          </div>
+
+          <div class="card">
+            <h2>👥 Conversa nos grupos</h2>
+            <label class="check"><input type="checkbox" id="ia-gr-ativo"> <strong>Conversar nos grupos com IA</strong></label>
+            <p class="muted small">O bot responde quando alguém <strong>marca o bot</strong>, <strong>responde a uma mensagem dele</strong> ou <strong>chama pelo nome</strong> (ex.: "megatron, qual o horário de entrega?"). Ele lê as últimas 30 mensagens do grupo para entender o assunto. A moderação continua valendo antes da IA. No grupo, os ADMs também podem usar <code>/ia on</code> e <code>/ia off</code>.</p>
+            <div class="row">
+              <label>Nome para chamar o bot<input id="ia-gr-nome" maxlength="30" placeholder="megatron"></label>
+              <label>Quando responder<select id="ia-gr-modo"><option value="mencao">Só quando chamado</option><option value="perguntas">Quando chamado e em perguntas (mensagens com "?")</option></select></label>
+            </div>
+            <div class="row">
+              <label>Intervalo mínimo por grupo (s)<input id="ia-gr-intervalo" type="number" min="0" max="3600"></label>
+              <label>Respostas por pessoa por dia<input id="ia-gr-limite" type="number" min="1" max="1000"></label>
+            </div>
+            <label class="check"><input type="checkbox" id="ia-gr-todos"> Em todos os grupos ativos</label>
+            <div id="ia-gr-lista-box">
+              <p class="muted small">Ou escolha os grupos:</p>
+              <input id="ia-gr-filtro" type="search" placeholder="Buscar grupo…">
+              <div id="ia-gr-lista" class="ia-grupos"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🧠 Personalidade e conhecimento</h2>
+          <div class="row">
+            <label>Nome do assistente<input id="ia-nome" maxlength="40"></label>
+            <label>Empresa ou projeto (opcional)<input id="ia-empresa" maxlength="80" placeholder="Loja X"></label>
+            <label>Tom de voz<input id="ia-tom" maxlength="200" placeholder="simpático, prestativo e direto"></label>
+          </div>
+          <label>Instruções (como a IA deve agir, o que oferecer, o que evitar)<textarea id="ia-instrucoes" rows="5" maxlength="8000" placeholder="Ex.: Sempre ofereça o catálogo. Pagamento só por Pix ou cartão. Nunca dê desconto acima de 10%. Para pedidos, peça nome, endereço e o produto."></textarea></label>
+          <label>Base de conhecimento (produtos, preços, prazos, perguntas frequentes, links…)<textarea id="ia-conhecimento" rows="10" maxlength="60000" placeholder="Produtos:&#10;• Camiseta básica — R$ 49,90 (P ao GG)&#10;Entrega: 2 a 5 dias úteis para todo o Brasil. Frete grátis acima de R$ 199.&#10;Trocas: até 7 dias após o recebimento.&#10;Catálogo: https://…"></textarea></label>
+          <p id="ia-conhecimento-tam" class="muted small"></p>
+          <h3>Modelo e custos</h3>
+          <div class="row">
+            <label id="ia-modelo-box">Modelo do Claude<select id="ia-modelo"></select></label>
+            <label id="ia-esforco-box">Capricho nas respostas<select id="ia-esforco"><option value="low">Rápido (recomendado para conversa)</option><option value="medium">Médio</option><option value="high">Caprichado (mais lento e caro)</option></select></label>
+            <label>Mensagens lembradas por conversa<input id="ia-memoria" type="number" min="2" max="40"></label>
+            <label>Máximo de respostas por dia<input id="ia-limite" type="number" min="1" max="100000"></label>
+          </div>
+          <p class="muted small">O limite diário protege seus créditos: ao atingir, a IA para de responder até a meia-noite (Brasília). O custo mostrado no topo é uma estimativa.</p>
+          <div class="actions"><button id="ia-salvar" class="primary">Salvar configurações da IA</button></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="toolbar"><h2>🧪 Testar a IA</h2>
+              <select id="ia-teste-tipo" class="auto"><option value="privado">Como cliente no privado</option><option value="grupo">Como membro de grupo</option></select>
+            </div>
+            <p class="muted small">Converse aqui para ver como a IA responde com as configurações salvas. Nada é enviado no WhatsApp, mas o teste usa créditos da sua conta.</p>
+            <div id="ia-teste-chat" class="ia-chat"></div>
+            <div class="row"><input id="ia-teste-msg" placeholder="Escreva como se fosse um cliente…" maxlength="2000"><button id="ia-teste-enviar" class="primary">Enviar</button><button id="ia-teste-limpar" class="ghost">Limpar</button></div>
+          </div>
+          <div class="card">
+            <div class="toolbar"><h2>📥 Conversas do privado</h2><button id="ia-atualizar" class="ghost">Atualizar</button></div>
+            <input id="ia-conv-filtro" type="search" placeholder="Buscar por nome ou número…">
+            <div id="ia-conversas"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-figurinhas" class="tab hidden">
+        <div class="card">
+          <h2>🖼️ Biblioteca de figurinhas e memes</h2>
+          <p class="muted small">Quando alguém pede <code>/packsticker tema</code>, o bot procura primeiro aqui, pelas etiquetas, e só depois na internet. Envie imagens, GIFs, vídeos curtos ou figurinhas prontas (.webp). No grupo, o administrador também pode responder a uma imagem com <code>/salvarfig etiquetas</code>.</p>
+          <div class="row">
+            <input id="fg-tags" placeholder="Etiquetas para os arquivos (ex.: bom dia, café)">
+            <label class="button primary upload">📤 Enviar arquivos<input type="file" id="fg-arquivos" accept="image/*,video/mp4,.webp,.gif" multiple class="hidden"></label>
+          </div>
+          <p id="fg-progresso" class="muted small"></p>
+          <div class="toolbar"><input id="fg-filtro" type="search" placeholder="Filtrar por etiqueta…"><span id="fg-total" class="badge"></span></div>
+          <div id="fg-grade" class="sticker-grid"></div>
+        </div>
+        <div class="card">
+          <h2>🔑 Chaves de APIs gratuitas</h2>
+          <p class="muted small">Opcional. Com as chaves, o <code>/packsticker</code> encontra muito mais figurinhas e memes. Crie a conta no site de cada serviço, copie a chave e cole aqui. Sem chave, o bot usa a biblioteca acima e as fontes livres (Openverse e Wikimedia).</p>
+          <div id="fg-chaves"></div>
+          <button id="fg-salvar-chaves" class="primary">Salvar chaves</button>
+        </div>
+      </section>
+
+      <section id="tab-textos" class="tab hidden">
+        <div class="toolbar">
+          <h2>Textos do bot</h2>
+          <button id="tx-salvar" class="primary">Salvar textos</button>
+        </div>
+        <p class="muted small">Troque as frases que o bot envia nos grupos. As palavras entre chaves, como <code>{membro}</code>, são preenchidas automaticamente; toque nelas para inserir no texto. Para voltar ao original, use "Restaurar padrão". Formatação do WhatsApp: *negrito* _itálico_ ~riscado~.</p>
+        <div id="tx-lista"></div>
+        <div class="actions"><button id="tx-salvar-fim" class="primary">Salvar textos</button></div>
+      </section>
+
+      <section id="tab-listanegra" class="tab hidden">
+        <div class="card">
+          <h2>Adicionar à lista negra</h2>
+          <form id="bl-form" class="inline wrap">
+            <input id="bl-numero" inputmode="numeric" placeholder="Número com país e DDD" required>
+            <input id="bl-motivo" placeholder="Motivo" maxlength="300" required>
+            <button type="submit" class="danger">Adicionar</button>
+          </form>
+          <p class="muted small">A pessoa é removida dos grupos ativos e tem pedidos de entrada recusados.</p>
+        </div>
+        <div class="card">
+          <h2>Lista negra compartilhada <span id="bl-total" class="badge"></span></h2>
+          <input id="bl-filtro" type="search" placeholder="Filtrar…">
+          <table class="table"><thead><tr><th>Número / ID</th><th>Motivo</th><th>Data</th><th></th></tr></thead><tbody id="bl-lista"></tbody></table>
+        </div>
+      </section>
+
+      <section id="tab-atividade" class="tab hidden">
+        <div class="card"><h2>Moderação e ações</h2><ul id="eventos" class="events"></ul></div>
+      </section>
+
+      <section id="tab-registros" class="tab hidden">
+        <div class="card">
+          <div class="toolbar"><h2>Registros do bot</h2><button id="atualizar-logs" class="ghost">Atualizar</button></div>
+          <pre id="logs" class="logs"></pre>
+        </div>
+      </section>
+
+      <section id="tab-backup" class="tab hidden">
+        <div class="card">
+          <h2>Backup</h2>
+          <p>Baixe as configurações dos grupos e a lista negra antes de reenviar o bot para a hospedagem.</p>
+          <a class="button primary" href="/api/backup" download>Baixar backup</a>
+        </div>
+        <div class="card">
+          <h2>Restaurar</h2>
+          <p class="muted">Substitui todas as configurações atuais pelas do arquivo.</p>
+          <input type="file" id="restore-file" accept="application/json,.json">
+          <button id="restore" class="danger">Restaurar backup</button>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação rápida">
+    <button data-tab="inicio" class="active"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+    <button data-tab="grupos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Grupos</span></button>
+    <button data-tab="campanhas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg><span>Campanhas</span></button>
+    <button data-tab="acoes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Ações</span></button>
+    <button data-mais="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Mais</span></button>
+    </nav>
+  </div>
+
+  <dialog id="grupo-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2 id="g-titulo">Grupo</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div id="g-corpo" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="campanha-dialog" class="wide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="c-titulo">Nova campanha</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body campaign-editor">
+      <div class="editor-main">
+        <label>Nome da campanha<input id="c-nome" maxlength="80" placeholder="Ex.: Promoção de sábado"></label>
+
+        <h3>Imagens</h3>
+        <div id="c-imagens" class="thumbs"></div>
+        <label class="button upload">📷 Adicionar imagens<input type="file" id="c-arquivo" accept="image/jpeg,image/png,image/webp" multiple class="hidden"></label>
+        <div id="c-modo-imagens" class="hidden">
+          <label class="check"><input type="radio" name="c-modo" value="rotate" checked> Uma imagem por envio (alterna)</label>
+          <label class="check"><input type="radio" name="c-modo" value="all"> Todas as imagens em cada envio</label>
+        </div>
+
+        <h3>Copy</h3>
+        <p class="muted small">Variáveis: <code>{grupo}</code> <code>{data}</code> <code>{dia}</code>. Formatação do WhatsApp: *negrito* _itálico_ ~riscado~. Com várias variações, cada envio usa a próxima.</p>
+        <div id="c-copies"></div>
+        <div class="actions">
+          <button id="c-add-copy" class="ghost">+ Variação</button>
+          <select id="c-usar-copy"><option value="">Usar copy salva…</option></select>
+        </div>
+
+        <h3>Botões de link</h3>
+        <p class="muted small">Até 3 links. O botão de link não é um recurso oficial do WhatsApp: em alguns celulares (principalmente iPhone) ele aparece mas não abre. Por isso, o link também vai escrito no texto, onde sempre dá para clicar.</p>
+        <div id="c-botoes"></div>
+        <div class="actions"><button id="c-add-botao" class="ghost">+ Botão</button></div>
+        <label id="c-modo-links-box" class="hidden">Como mandar os links
+          <select id="c-modo-links">
+            <option value="ambos">✅ Link no texto + botão (recomendado)</option>
+            <option value="texto">🔗 Só o link no texto (funciona em todos os celulares)</option>
+            <option value="botoes">🔘 Só o botão (pode não abrir em alguns celulares)</option>
+          </select>
+        </label>
+        <label id="c-rodape-box" class="hidden">Rodapé (opcional, aparece acima dos botões)<input id="c-rodape" maxlength="60" placeholder="Ex.: Loja Eleva • Entrega rápida"></label>
+
+        <h3>Para quais grupos</h3>
+        <label class="check"><input type="radio" name="c-destino" value="todos" checked> Todos os grupos em que o bot está</label>
+        <label class="check"><input type="radio" name="c-destino" value="ativos"> Só grupos com o bot ativo</label>
+        <label class="check"><input type="radio" name="c-destino" value="escolher"> Escolher grupos</label>
+        <p class="muted small">O bot não precisa ser administrador. Só não consegue enviar em grupo fechado para "somente administradores" (esses são pulados e aparecem no histórico).</p>
+        <div id="c-grupos-box" class="hidden">
+          <div class="toolbar"><input id="c-grupos-filtro" type="search" placeholder="Filtrar…"><button id="c-grupos-todos" class="ghost">Marcar todos</button></div>
+          <div id="c-grupos" class="group-picker"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="c-marcar"> Marcar todos os participantes (menção oculta)</label>
+
+        <h3>Velocidade (anti-ban)</h3>
+        <select id="c-velocidade">
+          <option value="padrao">Padrão (configuração da proteção anti-ban)</option>
+          <option value="conservador">🐢 Conservador</option>
+          <option value="equilibrado">⚖️ Equilibrado</option>
+          <option value="rapido">⚡ Rápido</option>
+        </select>
+        <p id="c-estimativa" class="muted small"></p>
+
+        <h3>Quando enviar</h3>
+        <label class="check"><input type="radio" name="c-quando" value="now" checked> Agora</label>
+        <label class="check"><input type="radio" name="c-quando" value="once"> Data e hora</label>
+        <label class="check"><input type="radio" name="c-quando" value="daily"> Repetir em horários fixos</label>
+        <div id="c-once-box" class="hidden"><label>Data e hora (Brasília)<input type="datetime-local" id="c-data"></label></div>
+        <div id="c-daily-box" class="hidden">
+          <label>Horários (Brasília)</label>
+          <div id="c-horarios" class="chips"></div>
+          <div class="row"><input type="time" id="c-novo-horario" value="09:00"><button id="c-add-horario" class="ghost">+ Horário</button></div>
+          <label>Dias da semana</label>
+          <div id="c-dias"></div>
+          <div class="actions"><button class="ghost" data-dias="0,1,2,3,4,5,6">Todos</button><button class="ghost" data-dias="1,2,3,4,5">Dias úteis</button><button class="ghost" data-dias="0,6">Fim de semana</button></div>
+        </div>
+        <p id="c-aviso-silencio" class="aviso hidden"></p>
+        <div id="c-analise" class="analise hidden"></div>
+        <p id="c-erro" class="erro"></p>
+        <div class="actions">
+          <button id="c-salvar" class="primary">Enviar agora</button>
+        </div>
+      </div>
+      <aside class="editor-preview">
+        <h3>Prévia</h3>
+        <div class="wa-chat"><div id="c-previa" class="wa-bubble"></div></div>
+        <p class="muted small">Prévia da primeira imagem e da primeira copy, no grupo de exemplo.</p>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="copy-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2>Copy salva</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <label>Título<input id="cp-titulo" maxlength="80"></label>
+      <label>Texto<textarea id="cp-texto" rows="10" maxlength="4000"></textarea></label>
+      <button id="cp-salvar" class="primary">Salvar copy</button>
+    </div>
+  </dialog>
+
+  <dialog id="troca-dialog" class="wide">
+    <form method="dialog" class="dialog-head">
+      <h2>👑 Trocar ADMs em massa</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <div id="tr-andamento" class="hidden"></div>
+      <div id="tr-form">
+        <p class="muted small">Torna um número administrador nos grupos escolhidos e, se você quiser, tira o cargo dos outros ADMs (eles continuam no grupo, como membros). Só funciona nos grupos em que o bot é ADM. O bot e o criador do grupo nunca perdem o cargo (o WhatsApp não deixa rebaixar o criador). Veja a prévia antes: nada muda até você confirmar.</p>
+        <div id="tr-alvo" class="alvo hidden"></div>
+        <label id="tr-numero-box">Número que vai ser ADM<input id="tr-numero" inputmode="tel" placeholder="Ex.: 11 98888-7777 (o 55 é colocado sozinho)"></label>
+        <p class="muted small">Dica: para escolher a pessoa pela lista de membros (mesmo com o número escondido pelo WhatsApp), use Ações no grupo → Promover a ADM → "Em vários grupos".</p>
+        <label>Em quais grupos</label>
+        <label class="check"><input type="radio" name="tr-grupos" value="todos" checked> Todos os grupos em que o bot é ADM</label>
+        <label class="check"><input type="radio" name="tr-grupos" value="escolher"> Escolher grupos</label>
+        <div id="tr-grupos-box" class="hidden">
+          <div class="toolbar"><input id="tr-filtro" type="search" placeholder="Filtrar…"><button id="tr-todos" class="ghost">Marcar todos</button></div>
+          <div id="tr-grupos" class="group-picker"></div>
+        </div>
+        <label>O que fazer</label>
+        <label class="check"><input type="checkbox" id="tr-promover" checked> Tornar este número ADM</label>
+        <label class="check"><input type="checkbox" id="tr-adicionar"> Adicionar o número nos grupos em que ele ainda não está</label>
+        <label class="check"><input type="checkbox" id="tr-rebaixar"> Remover o cargo dos outros ADMs (viram membros comuns)</label>
+        <div id="tr-manter-box" class="hidden">
+          <label>Continuam ADM também (um número por linha, opcional)<textarea id="tr-manter" rows="3" placeholder="11 97777-6666&#10;11 96666-5555"></textarea></label>
+        </div>
+        <label>Ritmo anti-ban</label>
+        <select id="tr-ritmo">
+          <option value="seguro">🐢 Seguro (recomendado) — 25 a 45 s entre grupos, pausa de 10 min a cada 8</option>
+          <option value="normal">⚖️ Normal — 12 a 25 s entre grupos, pausa de 5 min a cada 15</option>
+          <option value="rapido">⚡ Rápido (mais risco) — 8 a 15 s entre grupos, pausa de 3 min a cada 25</option>
+        </select>
+        <p class="muted small">Mudar cargos em muitos grupos seguidos chama a atenção do WhatsApp. Os intervalos são aleatórios e, se o WhatsApp limitar, a troca para sozinha (depois use "Continuar").</p>
+        <div class="actions"><button id="tr-previa" class="primary">Ver prévia</button></div>
+        <p id="tr-erro" class="erro"></p>
+        <div id="tr-resultado"></div>
+      </div>
+      <div id="tr-historico"></div>
+    </div>
+  </dialog>
+
+  <dialog id="ia-conv-dialog" class="wide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="ia-conv-titulo">Conversa</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p id="ia-conv-info" class="muted small"></p>
+      <div id="ia-conv-dados" class="tags"></div>
+      <div class="actions tight wrap">
+        <button id="ia-conv-pausar" class="ghost">⏸ Pausar IA 2 h</button>
+        <button id="ia-conv-pausar-dia" class="ghost">⏸ Pausar IA 24 h</button>
+        <button id="ia-conv-retomar" class="ghost">▶ Devolver para a IA</button>
+        <a id="ia-conv-wa" class="button ghost" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>
+        <button id="ia-conv-apagar" class="ghost">Apagar histórico</button>
+      </div>
+      <div id="ia-conv-msgs" class="ia-chat grande"></div>
+      <div class="row"><textarea id="ia-conv-texto" rows="2" maxlength="3500" placeholder="Responder como equipe (a IA pausa nesta conversa)…"></textarea><button id="ia-conv-enviar" class="primary">Enviar</button></div>
+    </div>
+  </dialog>
+  <dialog id="membros-dialog" class="wide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="mb-titulo">Membros</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p id="mb-ajuda" class="muted small"></p>
+      <div class="toolbar">
+        <input id="mb-filtro" type="search" placeholder="Buscar por nome ou número…">
+        <label id="mb-avisar-box" class="check"><input type="checkbox" id="mb-avisar" checked> Avisar no grupo (o bot marca a pessoa)</label>
+      </div>
+      <p id="mb-info" class="muted small"></p>
+      <div id="mb-lista"></div>
+    </div>
+  </dialog>
+
+  <dialog id="plano-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2>🔀 Organizar horários</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p class="muted small">O bot redistribui os horários das campanhas diárias dentro da faixa configurada na proteção anti-ban, longe umas das outras nos mesmos grupos. Cada campanha mantém a quantidade de horários e os dias da semana. Campanhas de data única não mudam. Desmarque as que devem ficar como estão.</p>
+      <p id="pl-resumo"></p>
+      <div id="pl-lista"></div>
+      <div class="actions"><button id="pl-aplicar" class="primary">Aplicar novos horários</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="adms-dialog" class="wide">
+    <form method="dialog" class="dialog-head">
+      <h2>👥 ADMs do painel</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p class="muted small">Cada ADM entra no painel com o próprio usuário e senha e vê só os números liberados para ele. Gere um link de cadastro e envie para a pessoa: o link vale por 7 dias e só pode ser usado uma vez. Você (dono) continua entrando com a senha do painel, sem usuário.</p>
+      <div id="adms-lista"></div>
+      <h3>Convidar um ADM</h3>
+      <label>O que o novo ADM vai gerenciar</label>
+      <select id="adm-acesso">
+        <option value="novo">📱 Um número novo, só dele (ele conecta o WhatsApp dele)</option>
+        <option value="*">Todos os números</option>
+        <option value="escolher">Escolher números…</option>
+      </select>
+      <div id="adm-numeros" class="switches hidden"></div>
+      <label>Nome da pessoa (opcional)<input id="adm-nome" maxlength="40" placeholder="Ex.: Maria"></label>
+      <div class="actions"><button id="adm-convidar" class="primary">🔗 Gerar link de cadastro</button></div>
+      <div id="adm-link" class="hidden"></div>
+      <p id="adms-erro" class="erro"></p>
+    </div>
+  </dialog>
+
+  <dialog id="senha-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2>🔑 Trocar minha senha</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <form id="senha-form" class="dialog-body">
+      <label>Senha atual<input type="password" id="senha-atual" autocomplete="current-password" required></label>
+      <label>Nova senha (mínimo 8 caracteres)<input type="password" id="senha-nova" minlength="8" autocomplete="new-password" required></label>
+      <button type="submit" class="primary">Salvar nova senha</button>
+      <p id="senha-erro" class="erro"></p>
+    </form>
+  </dialog>
+
+  <dialog id="contas-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2>📱 Números de WhatsApp</h2>
+      <button class="ghost" aria-label="Fechar">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p class="muted small">Cada número é um bot separado, com os próprios grupos, campanhas, figurinhas e textos. A lista negra também é separada. Escolha o número no seletor do topo para gerenciar; tudo o que você fizer no painel vale só para o número escolhido.</p>
+      <div id="contas-lista"></div>
+      <h3 class="so-dono">Adicionar outro número</h3>
+      <form id="conta-form" class="row so-dono">
+        <input id="conta-nome" maxlength="40" placeholder="Nome (ex.: Vendas 2, ADM Maria)" required>
+        <button type="submit" class="primary">+ Adicionar número</button>
+      </form>
+      <p class="muted small so-dono">Depois de adicionar, o painel abre o número novo na aba Início: vincule pelo QR ou pelo código, com o WhatsApp do outro celular. Cada número usa cerca de 100–150 MB de memória: no plano de 512 MB, 2 números ficam com folga e 3 é o máximo. O bot reinicia sozinho um número que travar ou gastar memória demais.</p>
+      <p id="contas-erro" class="erro"></p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js?v=__VERSAO__"></script>
+  <script src="/campanhas.js?v=__VERSAO__"></script>
+  <script src="/textos.js?v=__VERSAO__"></script>
+  <script src="/interacao.js?v=__VERSAO__"></script>
+  <script src="/figurinhas.js?v=__VERSAO__"></script>
+  <script src="/comandos.js?v=__VERSAO__"></script>
+  <script src="/trocaadm.js?v=__VERSAO__"></script>
+  <script src="/acoes.js?v=__VERSAO__"></script>
+  <script src="/ia.js?v=__VERSAO__"></script>
+</body>
+</html>
