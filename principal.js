@@ -6,7 +6,7 @@ import {randomBytes, createHash, timingSafeEqual} from 'node:crypto';
 import {readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, appendFileSync, statSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {panelPassword, CALL_PAGE, CALL_WS} from './servidor/servidor.js';
+import {panelPassword, CALL_PAGE, CALL_WS} from './painel/servidor.js';
 import {createUsers} from './usuarios.js';
 
 // Gerenciador de números: roda uma cópia do bot (nucleo.js) para cada WhatsApp conectado,
